@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.1.5
+
+- **Installs on dsh 0.3.** The `dsh-subprocess` and `dsh-tools` peer ranges
+  add `^0.3.0-rc.1`; dsh 0.3.0-rc.4 (npm `latest`) refused 0.1.4 at
+  `dsh plugin add` (#12). No code change: the subprocess service has no
+  source diff between 0.2.2-rc.5 and 0.3.0-rc.4, and `defineTool`,
+  `ctx.tools.register`, `webServer.register` and `userQuestions.ask` keep the
+  shape this plugin uses. Checked on 0.3.0-rc.4: the gate admits the packed
+  plugin, all seven tools register, and a headless turn's `ego_doctor` ran
+  `ego-browser` through dsh's subprocess seam. The container had no ego
+  bridge, so ego itself was not reached.
+- On dsh 0.3 the `/dsh-ego-browser/memory` route needs dsh's sign-in, because
+  0.3's web server requires authentication for any route that does not opt
+  out. Before 0.3 it answered without a token. A foreign `Host` header still
+  gets 403.
+
 ## 0.1.4 — 2026-09-30
 
 - **Follows `DSH_HOME`.** The default store was hardcoded to

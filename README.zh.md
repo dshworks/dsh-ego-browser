@@ -137,6 +137,14 @@ store: ~/.dsh/ego-browser/workspace (3 sites)
 | 我们的校验器与 ego 的格式一致 | 对 ego 自带站点报出**零问题** —— 这个方向的检查才有意义 |
 | 路由有围栏 | loopback 返回 200，`Host` 指向别处返回 **403** |
 
+**在 dsh 0.3.0-rc.4 上**（2026-12-19，npm `latest`，Node 24，打包后用 `dsh plugin add` 装进全新的
+`web` 与 `headless` profile）：
+- 闸门放行，profile 里没有任何 `@deepseek-ai/*` 包；
+- 七个工具全部注册（`GET /dsh-ego-browser/memory`）；
+- dsh 0.3 默认把路由放在自己的登录之后：带浏览器 Cookie 返回 200，不带返回 401；
+- 一轮 headless `deepseek-flash` 对话调用了 `ego_doctor`，经 dsh 的工具管线和 subprocess 接缝
+  以两种 argv 形状运行了 `ego-browser`。ego 本身没有答复：容器里没有 ego bridge，两次都以 78 退出。
+
 **对着真实构建出的 `ego-browser` bundle** 和真实 subprocess 接缝：
 
 | 声称 | 怎么验的 |
