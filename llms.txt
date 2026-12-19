@@ -5,7 +5,8 @@
 > acting, promotes a script that worked into a reusable tool in ego lite's own
 > `learnings/` format, and hands the keyboard to the user through a real dsh
 > Continue/Finish prompt when a page needs a human. 7 tools, host-only, MIT,
-> verified against dsh 0.1.7-rc.2 (and 0.2.0-rc.1).
+> verified against dsh 0.1.7-rc.2 (and 0.2.0-rc.1); installs and registers its
+> tools on dsh 0.3.0-rc.4.
 
 Package: `@dshworks/dsh-ego-browser` on npm (public, MIT). Host-only dsh plugin;
 requires the ego lite app (macOS today) so that `ego-browser` is on the PATH.

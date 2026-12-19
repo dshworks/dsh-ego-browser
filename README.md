@@ -168,6 +168,17 @@ store inheriting what ego already shipped.*
 | Our validator agrees with ego's format | **zero problems** reported against ego's own shipped sites — the useful direction of that check |
 | The route is fenced | 200 on loopback, **403** for a `Host` header naming anywhere else |
 
+**On dsh 0.3.0-rc.4** (2026-12-19, npm `latest`, Node 24, packed and added with
+`dsh plugin add` to fresh `web` and `headless` profiles):
+- the gate admits it, and the profile holds no `@deepseek-ai/*` package;
+- all seven tools register (`GET /dsh-ego-browser/memory`);
+- dsh 0.3 puts the route behind its own sign-in by default: 200 with the
+  browser Cookie, 401 with none;
+- a headless `deepseek-flash` turn called `ego_doctor`, which went through
+  dsh's tool pipeline and subprocess seam and ran `ego-browser` in both argv
+  shapes. Ego itself did not answer: the container had no ego bridge, so both
+  runs exited 78.
+
 **Against the genuine built `ego-browser` bundle** and a real subprocess seam:
 
 | Claim | How it was checked |
