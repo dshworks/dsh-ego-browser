@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- **`ego_recall` no longer waits its turn.** It sets `isConcurrencySafe`, so
+  dsh runs it beside other read calls the model makes in the same turn. It only
+  reads the store. The other six drive the browser or write the store, and
+  still run alone.
+
 ## 0.1.5 — 2026-12-22
 
 - **Installs on dsh 0.3.** The `dsh-subprocess` and `dsh-tools` peer ranges

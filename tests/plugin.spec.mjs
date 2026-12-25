@@ -55,6 +55,14 @@ describe('loading', () => {
     })
   })
 
+  it('lets dsh overlap only the tool that just reads', async () => {
+    await withTempDir(async (dir) => {
+      const ctx = load(dir)
+      const overlapping = [...ctx.tooling.values()].filter(tool => tool.isConcurrencySafe?.({ url: 'github.com' }) === true)
+      expect(overlapping.map(tool => tool.name)).toEqual(['ego_recall'])
+    })
+  })
+
   it('mounts the memory route once', async () => {
     await withTempDir(async (dir) => {
       const ctx = load(dir)
