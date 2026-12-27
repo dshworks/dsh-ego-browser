@@ -179,6 +179,14 @@ store inheriting what ego already shipped.*
   shapes. Ego itself did not answer: the container had no ego bridge, so both
   runs exited 78.
 
+**On dsh 0.4.0-rc.1** (2026-12-27, npm `latest`, Node 24, installed the same way):
+- the gate admits it, the profile holds no `@deepseek-ai/*` package, and all
+  seven tools register;
+- the route answers 200 with the browser Cookie and 401 with none;
+- a headless `deepseek-flash` turn called `ego_doctor`, and a real ego lite on a
+  Mac answered through the deva bridge: `nodejs` argv, flat globals. The
+  bridge's variables were passed through this plugin's `env` option.
+
 **Against the genuine built `ego-browser` bundle** and a real subprocess seam:
 
 | Claim | How it was checked |

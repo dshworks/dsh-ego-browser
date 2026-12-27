@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **Installs on dsh 0.4.** The `dsh-subprocess` and `dsh-tools` peer ranges add
+  `^0.4.0-rc.1`; dsh 0.4.0-rc.1 (npm `latest` since 2026-12-27) refused 0.1.5 at
+  `dsh plugin add`. No code change: the subprocess service has no source diff
+  between 0.3.0-rc.4 and 0.4.0-rc.1. Checked on 0.4.0-rc.1: the gate admits the
+  packed plugin, all seven tools register, and a headless turn's `ego_doctor`
+  got its answer from a real ego lite. The other six tools were not called.
 - **`ego_recall` no longer waits its turn.** It sets `isConcurrencySafe`, so
   dsh runs it beside other read calls the model makes in the same turn. It only
   reads the store. The other six drive the browser or write the store, and

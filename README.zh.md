@@ -145,6 +145,12 @@ store: ~/.dsh/ego-browser/workspace (3 sites)
 - 一轮 headless `deepseek-flash` 对话调用了 `ego_doctor`，经 dsh 的工具管线和 subprocess 接缝
   以两种 argv 形状运行了 `ego-browser`。ego 本身没有答复：容器里没有 ego bridge，两次都以 78 退出。
 
+**在 dsh 0.4.0-rc.1 上**（2026-12-27，npm `latest`，Node 24，安装方式相同）：
+- 闸门放行，profile 里没有任何 `@deepseek-ai/*` 包，七个工具全部注册；
+- 路由带浏览器 Cookie 返回 200，不带返回 401；
+- 一轮 headless `deepseek-flash` 对话调用了 `ego_doctor`，Mac 上真实的 ego lite 经 deva bridge 作了答复：
+  `nodejs` argv、扁平全局量。bridge 的变量通过本插件的 `env` 选项传入。
+
 **对着真实构建出的 `ego-browser` bundle** 和真实 subprocess 接缝：
 
 | 声称 | 怎么验的 |
