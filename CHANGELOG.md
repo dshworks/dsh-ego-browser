@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.6 — 2026-12-28
 
 - **Installs on dsh 0.4.** The `dsh-subprocess` and `dsh-tools` peer ranges add
   `^0.4.0-rc.1`; dsh 0.4.0-rc.1 (npm `latest` since 2026-12-27) refused 0.1.5 at
